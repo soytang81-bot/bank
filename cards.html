@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UgoPay Pal — Verve &amp; USD Virtual Cards</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <div class="dash-layout">
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <a href="index.html" class="brand">
+          <span class="brand-icon">U</span>
+          <span class="brand-text">UgoPay <span class="accent">Pal</span></span>
+        </a>
+      </div>
+      <nav class="side-nav">
+        <a class="side-link" href="dashboard.html">📊 Dashboard Home</a>
+        <a class="side-link" href="ugosave.html">🎯 UgoSave (18%)</a>
+        <a class="side-link" href="betting.html">⚽ Betting</a>
+        <a class="side-link active" href="cards.html">💳 Cards</a>
+        <a class="side-link" href="login.html">🔐 Login / OTP</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="hq-mini">
+          <small>Linked Account</small>
+          <strong>099025707584</strong>
+        </div>
+        <a href="dashboard.html" class="btn btn-outline btn-block mt-12">← Back to Dashboard</a>
+      </div>
+    </aside>
+
+    <main class="dash-main wide-main">
+      <header class="dash-topbar">
+        <div>
+          <h2>UgoPay Pal Cards 💳</h2>
+          <small class="muted">Zero maintenance fee • Instant Verve &amp; USD Virtual Cards</small>
+        </div>
+        <div class="topbar-actions">
+          <div class="wallet-pill-mini">Balance: <strong id="wallet-balance">₦485,250.00</strong></div>
+        </div>
+      </header>
+
+      <div class="overview-grid">
+        <div class="card-panel">
+          <div class="row-between mb-12">
+            <div>
+              <strong id="card-title-label">UgoPay Naira Verve Card</strong>
+              <small class="muted" style="display:block;">Linked to Acct: 099025707584</small>
+            </div>
+            <span id="card-status-badge" class="status-pill active">ACTIVE</span>
+          </div>
+
+          <div id="virtual-card-visual" class="virtual-card">
+            <div class="row-between">
+              <span class="vc-brand">UgoPay Pal</span>
+              <span id="vc-network">VERVE • CONTACTLESS</span>
+            </div>
+            <div class="vc-number" id="vc-number">5061 •••• •••• 8842</div>
+            <div class="row-between vc-footer">
+              <div><small>CARD HOLDER</small><strong>CHINEDU OKAFOR</strong></div>
+              <div><small>EXP</small><strong id="vc-exp">09/29</strong></div>
+              <div><small>CVV</small><strong id="vc-cvv">•••</strong></div>
+            </div>
+          </div>
+
+          <div class="card-controls" style="flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary btn-sm" onclick="toggleCardDetails()">👁️ Show / Hide Details</button>
+            <button type="button" class="btn btn-outline btn-sm" id="freeze-btn" onclick="toggleFreezeCard()">❄️ Freeze Card</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="switchCardType()">🔄 Switch NGN / USD Card</button>
+          </div>
+        </div>
+
+        <div class="card-panel">
+          <h3 class="mb-12">Card Controls &amp; Limits</h3>
+          <div class="control-list">
+            <div class="control-row">
+              <div><strong>Online &amp; Web Payments</strong><small class="muted" style="display:block;">Pay on Nigerian &amp; global platforms</small></div>
+              <input type="checkbox" id="chk-online" checked onchange="syncCardSettings()" />
+            </div>
+            <div class="control-row">
+              <div><strong>POS &amp; ATM Withdrawals</strong><small class="muted" style="display:block;">Accepted across Awka &amp; nationwide</small></div>
+              <input type="checkbox" id="chk-pos" checked onchange="syncCardSettings()" />
+            </div>
+            <div class="control-row">
+              <div><strong>International Subscriptions</strong><small class="muted" style="display:block;">Apple, Netflix, Spotify &amp; cloud bills</small></div>
+              <input type="checkbox" id="chk-intl" checked onchange="syncCardSettings()" />
+            </div>
+          </div>
+
+          <form onsubmit="updateCardLimit(event)" class="mt-20">
+            <label>Daily Spending Limit (₦)</label>
+            <div class="row-between">
+              <input type="number" id="daily-limit-input" value="250000" min="10000" step="10000" required />
+              <button type="submit" class="btn btn-primary">Save Limit</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="panel mt-20">
+        <div class="row-between mb-12">
+          <h3>Recent Card Transactions</h3>
+          <button type="button" class="btn btn-outline btn-sm" onclick="simulateCardCharge()">Simulate Test Purchase (₦3,500)</button>
+        </div>
+        <div id="card-tx-list" class="tx-list">
+          <div class="tx-row">
+            <div class="tx-left">
+              <div class="tx-icon">💳</div>
+              <div>
+                <div class="tx-title">Roban Stores Awka — POS</div>
+                <div class="tx-meta">Card •••• 8842 • Today, 10:12 AM</div>
+              </div>
+            </div>
+            <div class="debit">-₦18,400.00</div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <nav class="mobile-bottom-nav">
+    <a class="mb-link" href="dashboard.html">📊<span>Home</span></a>
+    <a class="mb-link" href="ugosave.html">🎯<span>Rewards</span></a>
+    <a class="mb-link" href="betting.html">⚽<span>Finance</span></a>
+    <a class="mb-link active" href="cards.html">💳<span>Cards</span></a>
+  </nav>
+
+  <script src="app.js"></script>
+</body>
+</html>

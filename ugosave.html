@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UgoPay Pal — UgoSave Daily Interest Goals</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <div class="dash-layout">
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <a href="index.html" class="brand">
+          <span class="brand-icon">U</span>
+          <span class="brand-text">UgoPay <span class="accent">Pal</span></span>
+        </a>
+      </div>
+      <nav class="side-nav">
+        <a class="side-link" href="dashboard.html">📊 Dashboard Home</a>
+        <a class="side-link active" href="ugosave.html">🎯 UgoSave (18%)</a>
+        <a class="side-link" href="betting.html">⚽ Betting</a>
+        <a class="side-link" href="cards.html">💳 Cards</a>
+        <a class="side-link" href="login.html">🔐 Login / OTP</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="hq-mini">
+          <small>Daily Returns</small>
+          <strong>18.0% p.a. Paid Daily</strong>
+        </div>
+        <a href="dashboard.html" class="btn btn-outline btn-block mt-12">← Back to Dashboard</a>
+      </div>
+    </aside>
+
+    <main class="dash-main wide-main">
+      <header class="dash-topbar">
+        <div>
+          <h2>UgoSave &amp; Target Goals 🎯</h2>
+          <small class="muted">Earn 18% annual interest paid daily • Acct: 099025707584</small>
+        </div>
+        <div class="topbar-actions">
+          <div class="wallet-pill-mini">Wallet: <strong id="wallet-balance">₦485,250.00</strong></div>
+        </div>
+      </header>
+
+      <div class="wallet-card mb-20">
+        <div class="row-between">
+          <span class="wallet-label">Total UgoSave Balance</span>
+          <span class="tier-pill">+18% P.A. DAILY</span>
+        </div>
+        <h1 id="total-saved-display" class="wallet-amount">₦905,000.00</h1>
+        <small>Interest Earned This Month: <strong>+₦13,575.00</strong> • Credited Every Morning</small>
+      </div>
+
+      <div class="overview-grid">
+        <div class="panel">
+          <h3 class="mb-12">Your Active Savings Targets</h3>
+          <div class="goals-grid" style="grid-template-columns: 1fr;">
+            <div class="goal-box">
+              <div class="row-between">
+                <strong>🏪 Awka Shop Expansion</strong>
+                <span class="accent" id="goal-1-pct">68%</span>
+              </div>
+              <div class="progress-bar"><div class="progress-fill" id="goal-1-bar" style="width: 68%"></div></div>
+              <div class="row-between mt-8">
+                <small id="goal-1-amt">₦680,000 / ₦1,000,000</small>
+                <small class="credit">+₦10,200 earned</small>
+              </div>
+            </div>
+
+            <div class="goal-box">
+              <div class="row-between">
+                <strong>🏠 Emergency &amp; Rent Reserve</strong>
+                <span class="accent" id="goal-2-pct">45%</span>
+              </div>
+              <div class="progress-bar"><div class="progress-fill" id="goal-2-bar" style="width: 45%"></div></div>
+              <div class="row-between mt-8">
+                <small id="goal-2-amt">₦225,000 / ₦500,000</small>
+                <small class="credit">+₦3,375 earned</small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>Top Up UgoSave Goal</h3>
+          <p class="muted mt-8">Move funds from your main wallet into your daily interest vault.</p>
+          <form onsubmit="handleDedicatedGoalTopUp(event)">
+            <label>Choose Target</label>
+            <select id="goal-select">
+              <option value="1">Awka Shop Expansion (Target: ₦1,000,000)</option>
+              <option value="2">Emergency &amp; Rent Reserve (Target: ₦500,000)</option>
+            </select>
+
+            <label>Quick Top-Up Presets</label>
+            <div class="preset-row">
+              <button type="button" class="f-pill" onclick="setInputVal('goal-topup-amt', 5000)">+₦5,000</button>
+              <button type="button" class="f-pill" onclick="setInputVal('goal-topup-amt', 10000)">+₦10,000</button>
+              <button type="button" class="f-pill" onclick="setInputVal('goal-topup-amt', 25000)">+₦25,000</button>
+              <button type="button" class="f-pill" onclick="setInputVal('goal-topup-amt', 50000)">+₦50,000</button>
+            </div>
+
+            <label>Amount (₦)</label>
+            <input type="number" id="goal-topup-amt" min="500" step="500" placeholder="10000" required />
+
+            <button type="submit" class="btn btn-primary btn-block mt-12">Save Now 🎯</button>
+          </form>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <nav class="mobile-bottom-nav">
+    <a class="mb-link" href="dashboard.html">📊<span>Home</span></a>
+    <a class="mb-link active" href="ugosave.html">🎯<span>Rewards</span></a>
+    <a class="mb-link" href="betting.html">⚽<span>Finance</span></a>
+    <a class="mb-link" href="cards.html">💳<span>Cards</span></a>
+  </nav>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UgoPay Pal — Fast Banking Like OPay in Awka &amp; Nigeria</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-icon">U</span>
+        <span class="brand-text">UgoPay <span class="accent">Pal</span></span>
+      </a>
+      <nav class="nav-links" id="nav-links">
+        <a href="#features">Services</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="cards.html">Cards</a>
+        <a href="ugosave.html">UgoSave</a>
+        <a href="betting.html">Betting</a>
+        <a href="login.html" class="btn btn-primary btn-sm">🔐 Login</a>
+      </nav>
+      <button class="mobile-menu-btn" aria-label="Toggle Menu" onclick="toggleMobileMenu()">☰</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <div class="pill-badge">
+          <span class="dot"></span> We Are Beyond Banking • Okah (Awka), Anambra
+        </div>
+        <h1>
+          Fast Transfers, Daily Interest &amp; <span class="gradient-text">Zero-Fee Payments.</span>
+        </h1>
+        <p class="hero-sub">
+          Experience OPay-style speed in Okah (Awka): send Naira in 3 seconds, earn <strong>18% p.a.</strong> daily interest on UgoSave goals, top up SportyBet/Bet9ja with zero fees, and sign in with PIN + 6-digit OTP.
+        </p>
+        <div class="hero-cta">
+          <a href="dashboard.html" class="btn btn-primary btn-lg">
+            Open Full Dashboard →
+          </a>
+          <a href="login.html" class="btn btn-ghost btn-lg">
+            🔐 Login with PIN + 6-Digit OTP
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div>
+            <strong>3 Secs</strong>
+            <span>Instant Transfer</span>
+          </div>
+          <div class="divider"></div>
+          <div>
+            <strong>18% p.a.</strong>
+            <span>Daily Interest</span>
+          </div>
+          <div class="divider"></div>
+          <div>
+            <strong>₦0 Fee</strong>
+            <span>Betting &amp; Bills</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-panel-card">
+        <div class="row-between mb-12">
+          <div>
+            <small class="muted">Account Holder</small>
+            <h3 id="landing-user-name">Chinedu Okafor</h3>
+          </div>
+          <span class="status-pill active">Tier 3 • Awka</span>
+        </div>
+
+        <div class="landing-bal-box">
+          <small>Available Wallet Balance</small>
+          <h2 id="landing-balance">₦485,250.00</h2>
+          <small>UgoPay Acct: <strong id="landing-acct">099025707584</strong></small>
+        </div>
+
+        <div class="opay-service-grid" style="margin-top:16px;margin-bottom:14px;">
+          <a href="dashboard.html" class="opay-tile">
+            <div class="opay-tile-icon">📊</div>
+            <span>Dashboard</span>
+          </a>
+          <a href="ugosave.html" class="opay-tile">
+            <div class="opay-tile-icon">🎯</div>
+            <span>UgoSave</span>
+          </a>
+          <a href="betting.html" class="opay-tile">
+            <div class="opay-tile-icon">⚽</div>
+            <span>Betting</span>
+          </a>
+          <a href="cards.html" class="opay-tile">
+            <div class="opay-tile-icon">💳</div>
+            <span>Cards</span>
+          </a>
+        </div>
+
+        <a href="dashboard.html" class="btn btn-primary btn-block">Launch Full-Screen Dashboard</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="features" class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-kicker">ALL-IN-ONE SUPER APP</span>
+        <h2>Everything You Love About OPay, Built for UgoPay Pal</h2>
+        <p>Open the dedicated full-screen dashboard or jump directly into any module below.</p>
+      </div>
+      <div class="features-grid">
+        <a href="dashboard.html" class="feature-card">
+          <div class="f-icon">📊</div>
+          <h3>Full-Screen Wallet Dashboard →</h3>
+          <p>Dedicated wide layout with instant bank transfers, add money, bills, and filterable history.</p>
+        </a>
+        <a href="cards.html" class="feature-card">
+          <div class="f-icon">💳</div>
+          <h3>UgoPay Verve &amp; USD Cards →</h3>
+          <p>Instant virtual &amp; physical cards with 1-tap freeze, CVV reveal, and daily spending controls.</p>
+        </a>
+        <a href="ugosave.html" class="feature-card">
+          <div class="f-icon">🎯</div>
+          <h3>UgoSave Daily Interest (18%) →</h3>
+          <p>Save toward your Awka Shop or Rent reserve and earn daily returns with flexible top-ups.</p>
+        </a>
+        <a href="betting.html" class="feature-card">
+          <div class="f-icon">⚽</div>
+          <h3>Zero-Fee Betting Top-Up →</h3>
+          <p>Fund SportyBet, Bet9ja, 1xBet, BetKing, and MSport in seconds with ₦0 service charge.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="location" class="section">
+    <div class="container location-card">
+      <div>
+        <span class="section-kicker">HEADQUARTERS &amp; MERCHANT HUB</span>
+        <h2>Visit Us in Okah (Awka), Anambra State</h2>
+        <p>Walk into our flagship customer &amp; POS agent center for instant Tier-3 upgrades, UgoPay Verve cards, and merchant support.</p>
+        <ul class="loc-list">
+          <li><strong>Address:</strong> Plot 42 Zik Avenue, Near Aroma Junction, Awka, Anambra State</li>
+          <li><strong>Hours:</strong> Mon – Fri: 8:00 AM – 5:00 PM | Sat: 9:00 AM – 2:00 PM</li>
+          <li><strong>Account / Support Line:</strong> 099025707584 • support@ugopaypal.ng</li>
+        </ul>
+      </div>
+      <div class="loc-badge-box">
+        <div class="loc-pin">📍</div>
+        <strong>Awka, Anambra</strong>
+        <span>Serving South-East &amp; All 36 States</span>
+        <a href="dashboard.html" class="btn btn-primary btn-sm mt-12">Open Dashboard</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <span class="brand-text">UgoPay <span class="accent">Pal</span></span>
+        <p class="muted mt-8">Licensed Microfinance &amp; Digital Bank • Okah (Awka), Anambra State.</p>
+      </div>
+      <div class="footer-links">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="login.html">Login / 6-Digit OTP</a>
+        <a href="cards.html">Cards</a>
+        <a href="ugosave.html">UgoSave Goal</a>
+        <a href="betting.html">Betting</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

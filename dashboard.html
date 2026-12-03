@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UgoPay Pal — Full-Screen Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <div class="dash-layout full-width-dash">
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <a href="index.html" class="brand">
+          <span class="brand-icon">U</span>
+          <span class="brand-text">UgoPay <span class="accent">Pal</span></span>
+        </a>
+      </div>
+      <nav class="side-nav">
+        <a class="side-link active" href="dashboard.html">📊 Dashboard Home</a>
+        <a class="side-link" href="ugosave.html">🎯 UgoSave (18%)</a>
+        <a class="side-link" href="betting.html">⚽ Betting</a>
+        <a class="side-link" href="cards.html">💳 Cards</a>
+        <a class="side-link" href="login.html">🔐 Login / OTP</a>
+        <button type="button" class="side-link" onclick="openModal('transfer-modal')">🏦 To Bank</button>
+        <button type="button" class="side-link" onclick="openModal('bills-modal')">⚡ Airtime &amp; Bills</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="hq-mini">
+          <small>Security Status</small>
+          <strong>🛡️ Tier 3 Protected</strong>
+        </div>
+        <button type="button" class="btn btn-outline btn-block mt-12" onclick="handleLogout()">Sign Out</button>
+        <a href="index.html" class="btn btn-ghost btn-block mt-8">← Landing Page</a>
+      </div>
+    </aside>
+
+    <main class="dash-main wide-main">
+      <header class="dash-topbar">
+        <div>
+          <h2 id="dash-greeting">Hi, Chinedu 👋</h2>
+          <small class="muted">Full-Screen Wallet Dashboard • Okah (Awka), Anambra State</small>
+        </div>
+        <div class="topbar-actions">
+          <button type="button" class="btn btn-outline btn-sm" onclick="resetDemoDatabase()">Reset Demo</button>
+          <a href="index.html" class="btn btn-outline btn-sm">Landing Page</a>
+          <div class="user-chip">
+            <span class="avatar-badge">CO</span>
+            <span id="dash-chip-name">Chinedu Okafor</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="overview-grid">
+        <div class="wallet-card">
+          <div class="row-between">
+            <span class="wallet-label">Available Balance 🛡️</span>
+            <button type="button" class="icon-toggle" onclick="toggleBalanceVisibility()" title="Toggle Balance">👁️</button>
+          </div>
+          <h1 id="wallet-balance" class="wallet-amount">₦485,250.00</h1>
+          <div class="acct-copy-bar">
+            <span>UgoPay Acct: <strong id="acct-number">099025707584</strong></span>
+            <button type="button" class="copy-btn" onclick="copyAccountNumber()">Copy</button>
+          </div>
+          <div class="wallet-quick-btns">
+            <button type="button" class="btn btn-dark" onclick="openModal('fund-modal')">+ Add Money</button>
+            <button type="button" class="btn btn-dark" onclick="openModal('transfer-modal')">🏦 To Bank</button>
+            <a href="ugosave.html" class="btn btn-dark">🎯 UgoSave</a>
+            <a href="betting.html" class="btn btn-dark">⚽ Betting</a>
+          </div>
+        </div>
+
+        <div class="card-panel">
+          <div class="row-between mb-12">
+            <strong>Quick Payments &amp; Services</strong>
+            <span class="status-pill active">₦0 FEE</span>
+          </div>
+          <div class="opay-service-grid">
+            <button type="button" class="opay-tile" onclick="openModal('transfer-modal')">
+              <div class="opay-tile-icon">🏦</div>
+              <span>To Bank</span>
+            </button>
+            <button type="button" class="opay-tile" onclick="openModal('bills-modal')">
+              <div class="opay-tile-icon">📱</div>
+              <span>Airtime</span>
+            </button>
+            <button type="button" class="opay-tile" onclick="openModal('bills-modal')">
+              <div class="opay-tile-icon">📶</div>
+              <span>Data</span>
+            </button>
+            <a href="betting.html" class="opay-tile">
+              <div class="opay-tile-icon">⚽</div>
+              <span>Betting</span>
+            </a>
+            <button type="button" class="opay-tile" onclick="openModal('bills-modal')">
+              <div class="opay-tile-icon">💡</div>
+              <span>Electricity</span>
+            </button>
+            <button type="button" class="opay-tile" onclick="openModal('bills-modal')">
+              <div class="opay-tile-icon">📺</div>
+              <span>TV</span>
+            </button>
+            <a href="ugosave.html" class="opay-tile">
+              <div class="opay-tile-icon">🎯</div>
+              <span>UgoSave</span>
+            </a>
+            <a href="cards.html" class="opay-tile">
+              <div class="opay-tile-icon">💳</div>
+              <span>Cards</span>
+            </a>
+          </div>
+
+          <div class="opay-promo-strip">
+            <div>
+              <strong>Daily Interest on UgoSave</strong>
+              <small>Earn 18% p.a. paid every morning</small>
+            </div>
+            <a href="ugosave.html" class="btn btn-primary btn-sm">Top Up</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel mt-20">
+        <div class="row-between mb-12">
+          <h3>Transaction History</h3>
+          <div class="filter-pills">
+            <button type="button" class="f-pill active" onclick="filterTransactions('all', this)">All</button>
+            <button type="button" class="f-pill" onclick="filterTransactions('credit', this)">Money In</button>
+            <button type="button" class="f-pill" onclick="filterTransactions('debit', this)">Money Out</button>
+          </div>
+        </div>
+        <div id="tx-list" class="tx-list"></div>
+      </div>
+    </main>
+  </div>
+
+  <nav class="mobile-bottom-nav">
+    <a class="mb-link active" href="dashboard.html">📊<span>Home</span></a>
+    <a class="mb-link" href="ugosave.html">🎯<span>Rewards</span></a>
+    <a class="mb-link" href="betting.html">⚽<span>Finance</span></a>
+    <a class="mb-link" href="cards.html">💳<span>Cards</span></a>
+  </nav>
+
+  <div id="transfer-modal" class="modal-backdrop" onclick="closeModalOnBackdrop(event, 'transfer-modal')">
+    <div class="modal-box">
+      <div class="row-between mb-12">
+        <h3>Transfer to Bank Account</h3>
+        <button type="button" class="close-modal" onclick="closeModal('transfer-modal')">✕</button>
+      </div>
+      <form onsubmit="handleTransfer(event)">
+        <label>Select Destination Bank</label>
+        <select id="tx-bank" required>
+          <option value="OPay">OPay Digital Services</option>
+          <option value="Access Bank">Access Bank</option>
+          <option value="GTBank">Guaranty Trust Bank (GTBank)</option>
+          <option value="Zenith Bank">Zenith Bank</option>
+          <option value="First Bank">First Bank of Nigeria</option>
+          <option value="UBA">United Bank for Africa (UBA)</option>
+          <option value="UgoPay Pal">UgoPay Pal (Free)</option>
+        </select>
+        <label>Account Number</label>
+        <input type="text" id="tx-acct" maxlength="12" minlength="10" placeholder="e.g. 099025707584" oninput="lookupRecipientName()" required />
+        <div id="recipient-preview" class="recipient-tag"></div>
+        <label>Amount (₦)</label>
+        <input type="number" id="tx-amount" min="100" step="50" placeholder="5000" required />
+        <label>Remark (Optional)</label>
+        <input type="text" id="tx-note" placeholder="e.g. Goods supply at Eke Awka" />
+        <button type="submit" class="btn btn-primary btn-block mt-12">Confirm &amp; Send Instantly</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="fund-modal" class="modal-backdrop" onclick="closeModalOnBackdrop(event, 'fund-modal')">
+    <div class="modal-box">
+      <div class="row-between mb-12">
+        <h3>Add Money to UgoPay Pal</h3>
+        <button type="button" class="close-modal" onclick="closeModal('fund-modal')">✕</button>
+      </div>
+      <form onsubmit="handleFundWallet(event)">
+        <label>Funding Method</label>
+        <select id="fund-source">
+          <option value="Bank Transfer Top-Up">Bank Transfer (Acct: 099025707584)</option>
+          <option value="Top-Up with Card">Top-Up with Bank Card</option>
+          <option value="Awka POS Agent Deposit">UgoPay Pal POS Agent (Awka)</option>
+        </select>
+        <label>Amount to Add (₦)</label>
+        <input type="number" id="fund-amount" min="500" step="100" placeholder="25000" required />
+        <button type="submit" class="btn btn-primary btn-block mt-12">Add Money Now</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="bills-modal" class="modal-backdrop" onclick="closeModalOnBackdrop(event, 'bills-modal')">
+    <div class="modal-box">
+      <div class="row-between mb-12">
+        <h3>Airtime, Data &amp; Utility Bills</h3>
+        <button type="button" class="close-modal" onclick="closeModal('bills-modal')">✕</button>
+      </div>
+      <form onsubmit="handlePayBills(event)">
+        <label>Service Category</label>
+        <select id="bill-type">
+          <option value="MTN Nigeria Airtime/Data">MTN Nigeria Airtime / Data (3% Cashback)</option>
+          <option value="Airtel Nigeria Data">Airtel Nigeria Data (3% Cashback)</option>
+          <option value="EEDC Prepaid Electricity">EEDC Prepaid Electricity (Anambra)</option>
+          <option value="DStv Compact Subscription">DStv / GOtv Subscription</option>
+        </select>
+        <label>Phone / Meter / Smartcard Number</label>
+        <input type="text" id="bill-ref" placeholder="Enter phone or meter number" required />
+        <label>Amount (₦)</label>
+        <input type="number" id="bill-amount" min="100" step="100" placeholder="2000" required />
+        <button type="submit" class="btn btn-primary btn-block mt-12">Pay Instantly</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

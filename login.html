@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UgoPay Pal — Login &amp; 6-Digit OTP Verification</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-icon">U</span>
+        <span class="brand-text">UgoPay <span class="accent">Pal</span></span>
+      </a>
+      <nav class="nav-links" id="nav-links">
+        <a href="index.html">Home</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="cards.html">Cards</a>
+        <a href="ugosave.html">UgoSave Goal</a>
+        <a href="betting.html">Betting</a>
+      </nav>
+      <button class="mobile-menu-btn" aria-label="Toggle Menu" onclick="toggleMobileMenu()">☰</button>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container auth-container">
+      <div class="auth-card">
+        <div class="pill-badge">
+          <span class="dot"></span> Okah (Awka), Anambra State • PIN + 6-Digit OTP
+        </div>
+        <h2 id="auth-heading">Log In to UgoPay Pal</h2>
+        <p class="muted mt-8" id="auth-subtext">
+          Step 1: Enter account <strong>099025707584</strong> and your 4-digit PIN (demo PIN: <strong>1234</strong>), then enter your 6-digit OTP.
+        </p>
+
+        <div class="auth-tabs mt-20" id="auth-mode-tabs">
+          <button type="button" class="f-pill active" id="tab-login-btn" onclick="switchAuthMode('login')">Login</button>
+          <button type="button" class="f-pill" id="tab-signup-btn" onclick="switchAuthMode('signup')">Open Account</button>
+        </div>
+
+        <form id="login-form" onsubmit="handleLoginStepOne(event)">
+          <label>Phone / Account Number</label>
+          <input type="text" id="login-account" value="099025707584" required />
+          <label>4-Digit Login PIN</label>
+          <input type="password" id="login-pin" maxlength="4" minlength="4" placeholder="1234" required />
+          <button type="submit" class="btn btn-primary btn-block mt-20">Next: Get 6-Digit OTP →</button>
+        </form>
+
+        <form id="otp-form" style="display:none;" onsubmit="handleOtpVerifySubmit(event)">
+          <div class="otp-banner">
+            <small>6-Digit OTP Sent to Account</small>
+            <strong id="otp-target-acct">099025707584</strong>
+            <div class="otp-demo-hint" id="otp-demo-code">Demo OTP: ••••••</div>
+          </div>
+          <label>Enter 6-Digit OTP</label>
+          <input type="text" id="login-otp-input" class="otp-input" maxlength="6" minlength="6" pattern="\d{6}" inputmode="numeric" placeholder="000000" required />
+          <button type="submit" class="btn btn-primary btn-block mt-20">Verify &amp; Open Dashboard ✓</button>
+          <div class="row-between mt-12">
+            <button type="button" class="btn btn-outline btn-sm" onclick="handleResendOtp()">Resend 6-Digit OTP</button>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="backToPinStep()">← Change PIN</button>
+          </div>
+        </form>
+
+        <form id="signup-form" style="display:none;" onsubmit="handleSignupSubmit(event)">
+          <label>Full Name</label>
+          <input type="text" id="signup-name" placeholder="e.g. Chinedu Okafor" required />
+          <label>Phone / Account Number</label>
+          <input type="text" id="signup-account" value="099025707584" required />
+          <label>Create 4-Digit PIN</label>
+          <input type="password" id="signup-pin" maxlength="4" minlength="4" placeholder="Create 4-digit PIN" required />
+          <button type="submit" class="btn btn-primary btn-block mt-20">Create UgoPay Pal Account →</button>
+        </form>
+
+        <div class="mt-20" style="text-align:center;">
+          <a href="index.html" class="muted" style="font-size:0.88rem;">← Back to Home</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>
